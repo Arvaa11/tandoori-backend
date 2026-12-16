@@ -1,5 +1,5 @@
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, ".env"), override: true });
+require("dotenv").config({ path: path.join(__dirname, ".env"), override: false });
 const crypto = require("crypto");
 const fs = require("fs");
 const fsp = require("fs/promises");
@@ -10,12 +10,22 @@ const multer = require("multer");
 
 const app = express();
 
+const IS_PROD = process.env.NODE_ENV === "production";
 const PORT = Number(process.env.PORT || 4000);
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://127.0.0.1:5500";
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const COOKIE_NAME = "th_admin_session";
+
+// In production the secrets must be set, otherwise logins break on every restart
+if (IS_PROD && (!process.env.SESSION_SECRET || !ADMIN_EMAIL || !ADMIN_PASSWORD)) {
+  console.error("Missing SESSION_SECRET, ADMIN_EMAIL or ADMIN_PASSWORD environment variable.");
+  process.exit(1);
+}
+
+// Render (and most hosts) sit behind a proxy; needed for secure cookies
+app.set("trust proxy", 1);
 
 const DATA_DIR = path.join(__dirname, "data");
 const DATA_FILE = path.join(DATA_DIR, "site-data.json");
@@ -74,7 +84,7 @@ function verifySession(token) {
     .update(payload)
     .digest("base64url");
 
-  const sigBuf = Buffer.from(sig);
+  const sigBuf = Buffer.from(sig || "");
   const expBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
     return null;
@@ -105,6 +115,15 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+// Cookie settings: the site (Vercel) and this server (Render) are on different
+// domains, so in production the cookie must be SameSite=None + Secure.
+const COOKIE_OPTIONS = {
+  httpOnly: true,
+  sameSite: IS_PROD ? "none" : "lax",
+  secure: IS_PROD,
+  path: "/"
+};
+
 // Multer setup for image uploads
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
@@ -131,7 +150,7 @@ const upload = multer({
 
 // Middleware
 const allowedOrigins = FRONTEND_ORIGIN.split(",")
-  .map((s) => s.trim())
+  .map((s) => s.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 app.use(
@@ -139,7 +158,7 @@ app.use(
     origin(origin, cb) {
       if (!origin) return cb(null, true);
       const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
-      if (allowedOrigins.includes(origin) || isLocalhost) {
+      if (allowedOrigins.includes(origin) || (!IS_PROD && isLocalhost)) {
         return cb(null, true);
       }
       cb(new Error(`Not allowed by CORS: ${origin}`));
@@ -150,7 +169,13 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use("/uploads", express.static(UPLOAD_DIR));
-app.use(express.static(FRONTEND_DIR));
+// Only serve the website files from here when running locally.
+// In production the website lives on Vercel, and ".." must never be exposed.
+if (!IS_PROD) {
+  app.use(express.static(FRONTEND_DIR));
+}
+
+app.get("/healthz", (_req, res) => res.json({ ok: true }));
 
 // Auth routes
 app.post("/api/admin/login", (req, res) => {
@@ -175,18 +200,15 @@ app.post("/api/admin/login", (req, res) => {
   });
 
   res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 1000 * 60 * 60 * 24 * 7,
-    path: "/"
+    ...COOKIE_OPTIONS,
+    maxAge: 1000 * 60 * 60 * 24 * 7
   });
 
   res.json({ ok: true, role: "admin", email: ADMIN_EMAIL });
 });
 
 app.post("/api/admin/logout", (_req, res) => {
-  res.clearCookie(COOKIE_NAME, { path: "/" });
+  res.clearCookie(COOKIE_NAME, COOKIE_OPTIONS);
   res.json({ ok: true });
 });
 
@@ -321,45 +343,6 @@ app.delete("/api/dishes/:id", requireAdmin, async (req, res) => {
   }
 });
 
-app.put("/api/dishes/:id", requireAdmin, async (req, res) => {
-  const dishId = req.params.id;
-  const { name, category, price, spice, image, description, special } = req.body || {};
-
-  try {
-    const updated = await enqueueWrite(async () => {
-      const current = await readSiteData();
-      const idx = current.dishes.findIndex((d) => d.id === dishId);
-      if (idx === -1) return null;
-
-      const existing = current.dishes[idx];
-      current.dishes[idx] = {
-        ...existing,
-        name: name !== undefined ? String(name).trim() : existing.name,
-        category: category !== undefined ? String(category).trim() : existing.category,
-        price: price !== undefined ? String(price).trim() : existing.price,
-        spice:
-          spice !== undefined
-            ? Math.min(4, Math.max(1, Number(spice) || existing.spice || 1))
-            : existing.spice,
-        image: image !== undefined ? String(image).trim() : existing.image,
-        description:
-          description !== undefined ? String(description).trim() : existing.description,
-        special: special !== undefined ? Boolean(special) : existing.special
-      };
-
-      await writeSiteData(current);
-      return current;
-    });
-
-    if (!updated) {
-      return res.status(404).json({ error: "Dish not found" });
-    }
-    res.json(updated);
-  } catch (err) {
-    res.status(500).json({ error: "Failed to update dish" });
-  }
-});
-
 // Admin-only image upload
 app.post("/api/upload", requireAdmin, upload.single("image"), (req, res) => {
   if (!req.file) {
@@ -376,8 +359,8 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Admin backend running at http://localhost:${PORT}`);
+  console.log(`Admin backend running on port ${PORT} (${IS_PROD ? "production" : "development"})`);
   console.log(
-    `Loaded admin config -> email: ${ADMIN_EMAIL || "(missing)"}, password set: ${Boolean(ADMIN_PASSWORD)}`
+    `Loaded admin config -> email set: ${Boolean(ADMIN_EMAIL)}, password set: ${Boolean(ADMIN_PASSWORD)}`
   );
 });
