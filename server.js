@@ -27,9 +27,12 @@ if (IS_PROD && (!process.env.SESSION_SECRET || !ADMIN_EMAIL || !ADMIN_PASSWORD))
 // Render (and most hosts) sit behind a proxy; needed for secure cookies
 app.set("trust proxy", 1);
 
-const DATA_DIR = path.join(__dirname, "data");
+// To keep data and photos across redeploys, attach a persistent volume and set DATA_ROOT
+// to its mount path (for example /data). Otherwise they are stored next to this file.
+const DATA_ROOT = process.env.DATA_ROOT || __dirname;
+const DATA_DIR = path.join(DATA_ROOT, "data");
 const DATA_FILE = path.join(DATA_DIR, "site-data.json");
-const UPLOAD_DIR = path.join(__dirname, "uploads");
+const UPLOAD_DIR = path.join(DATA_ROOT, "uploads");
 const FRONTEND_DIR = path.join(__dirname, "..");
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -56,8 +59,63 @@ async function readSiteData() {
   return {
     texts: parsed.texts && typeof parsed.texts === "object" ? parsed.texts : {},
     images: parsed.images && typeof parsed.images === "object" ? parsed.images : {},
-    dishes: Array.isArray(parsed.dishes) ? parsed.dishes : []
+    dishes: Array.isArray(parsed.dishes) ? parsed.dishes : [],
+    categories: Array.isArray(parsed.categories) ? parsed.categories : [],
+    faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
+    menu:
+      parsed.menu && Array.isArray(parsed.menu.categories) && Array.isArray(parsed.menu.dishes)
+        ? parsed.menu
+        : null
   };
+}
+
+// Validate and clean the menu sent by the admin page
+function cleanMenu(body) {
+  const cats = Array.isArray(body?.categories) ? body.categories : null;
+  const dishes = Array.isArray(body?.dishes) ? body.dishes : null;
+  if (!cats || !dishes) throw new Error("categories and dishes lists are required");
+  if (cats.length > 40) throw new Error("Too many categories (max 40)");
+  if (dishes.length > 500) throw new Error("Too many dishes (max 500)");
+
+  const str = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
+  const seenCats = new Set();
+  const categories = cats.map((c) => {
+    const k = str(c && c.k, 40).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+    const t = str(c && c.t, 60);
+    if (!k || !t || k === "all") throw new Error("Every category needs a name");
+    if (seenCats.has(k)) throw new Error(`Duplicate category: ${t}`);
+    seenCats.add(k);
+    return { k, t, d: str(c.d, 200), sv: str(c.sv, 40) };
+  });
+
+  const seenIds = new Set();
+  const cleanDishes = dishes.map((d, i) => {
+    const n = str(d && d.n, 80);
+    if (!n) throw new Error("Every dish needs a name");
+    const p = Number(d.p);
+    if (!Number.isFinite(p) || p < 0 || p > 1000000) throw new Error(`Invalid price for ${n}`);
+    const c = str(d.c, 40).toLowerCase();
+    if (!seenCats.has(c)) throw new Error(`Unknown category for ${n}`);
+    const img = str(d.img, 300);
+    if (img && !/^(images\/|\/uploads\/|https?:\/\/)/i.test(img)) {
+      throw new Error(`Invalid picture address for ${n}`);
+    }
+    let id = str(d.id, 60).replace(/[^A-Za-z0-9_-]/g, "") || `dish-${Date.now()}-${i}`;
+    while (seenIds.has(id)) id += "x";
+    seenIds.add(id);
+    const sp = ["Mild", "Medium", "Hot"].includes(d.sp) ? d.sp : "";
+    return { id, n, p: Math.round(p), c, img, sp, s: d.s ? 1 : 0, d: str(d.d, 400) };
+  });
+
+  const texts = {};
+  if (body.texts && typeof body.texts === "object") {
+    ["allTitle", "allDesc", "results", "resultsSearch", "none", "placeholder"].forEach((key) => {
+      const v = str(body.texts[key], 200);
+      if (v) texts[key] = v;
+    });
+  }
+
+  return { categories, dishes: cleanDishes, texts };
 }
 
 async function writeSiteData(data) {
@@ -230,12 +288,45 @@ app.get("/api/site-data", async (_req, res) => {
   }
 });
 
+// Public: the menu (categories + dishes) shown on the menu page
+app.get("/api/menu", async (_req, res) => {
+  try {
+    const data = await readSiteData();
+    res.set("Cache-Control", "no-store");
+    res.json({ menu: data.menu });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to read menu" });
+  }
+});
+
+// Admin-only: save the whole menu (add / edit / delete dishes and categories)
+app.put("/api/menu", requireAdmin, async (req, res) => {
+  let clean;
+  try {
+    clean = cleanMenu(req.body);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  try {
+    const menu = await enqueueWrite(async () => {
+      const current = await readSiteData();
+      current.menu = clean;
+      await writeSiteData(current);
+      return clean;
+    });
+    res.json({ menu });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to save menu" });
+  }
+});
+
 // Admin-only full update (texts, images, dishes)
 app.put("/api/site-data", requireAdmin, async (req, res) => {
   try {
     const updated = await enqueueWrite(async () => {
       const current = await readSiteData();
       const next = {
+        ...current,
         texts:
           req.body?.texts && typeof req.body.texts === "object"
             ? { ...current.texts, ...req.body.texts }
@@ -244,7 +335,9 @@ app.put("/api/site-data", requireAdmin, async (req, res) => {
           req.body?.images && typeof req.body.images === "object"
             ? { ...current.images, ...req.body.images }
             : current.images,
-        dishes: Array.isArray(req.body?.dishes) ? req.body.dishes : current.dishes
+        dishes: Array.isArray(req.body?.dishes) ? req.body.dishes : current.dishes,
+        categories: Array.isArray(req.body?.categories) ? req.body.categories : current.categories,
+        faqs: Array.isArray(req.body?.faqs) ? req.body.faqs : current.faqs
       };
       await writeSiteData(next);
       return next;

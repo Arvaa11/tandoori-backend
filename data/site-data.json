@@ -56,7 +56,7 @@
     "menu.catKicker": "TASTE OF TANDOORI",
     "menu.catHeading": "Choose your category",
     "menu.allDishesTitle": "All dishes",
-    "menu.allDishesDesc": "",
+    "menu.allDishesDesc": "Marinated overnight and fired in the tandoor over live coals.",
     "menu.statTotalValue": "50",
     "menu.statSpecialValue": "5",
     "aboutPage.title": "About – Tandoori House",
@@ -652,5 +652,580 @@
       "description": "Cooling mint, lemon and soda, perfect with grilled food.",
       "special": false
     }
-  ]
+  ],
+  "categories": [],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "q": "Do I need to reserve a table?",
+      "a": "Walk-ins are always welcome, but we recommend reserving for weekends, family gatherings and groups of six or more. Use the Reserve a table button below or call us on 0300 123 4567."
+    },
+    {
+      "id": "faq-2",
+      "q": "Can I order takeaway or delivery?",
+      "a": "Yes. We offer dine in, takeaway and delivery. Build your order on the Menu page, and larger orders unlock free delivery."
+    },
+    {
+      "id": "faq-3",
+      "q": "How spicy is your food?",
+      "a": "Every dish on the menu shows its spice level: mild, medium or hot. Tell us how you like it and our chefs will happily adjust."
+    },
+    {
+      "id": "faq-4",
+      "q": "Do you have vegetarian options?",
+      "a": "Of course. Try our paneer tikka, palak paneer, daal makhni, chana masala and a basket of fresh naan."
+    },
+    {
+      "id": "faq-5",
+      "q": "Can you host birthdays or large groups?",
+      "a": "Absolutely. Send us your date and number of guests and we will help you plan the table and the menu."
+    },
+    {
+      "id": "faq-6",
+      "q": "What are your opening hours?",
+      "a": "We are open every day from 12 pm to 12 am."
+    }
+  ],
+  "menu": {
+    "categories": [
+      {
+        "k": "grill",
+        "t": "Tikka & Kebabs",
+        "d": "Marinated overnight and fired in the tandoor over live coals.",
+        "sv": "Serves 1–2"
+      },
+      {
+        "k": "bread",
+        "t": "Naan & Breads",
+        "d": "Slapped onto the tandoor wall and served piping hot.",
+        "sv": "Serves 1"
+      },
+      {
+        "k": "curry",
+        "t": "Karahi & Curries",
+        "d": "Slow-cooked, rich and full of hand-ground spice.",
+        "sv": "Serves 2–3"
+      },
+      {
+        "k": "rice",
+        "t": "Biryani & Rice",
+        "d": "Fragrant rice layered with spice and tender meat.",
+        "sv": "Serves 1–2"
+      },
+      {
+        "k": "sides",
+        "t": "Sides",
+        "d": "Cool, fresh and crunchy partners for the grill.",
+        "sv": "Serves 1–2"
+      },
+      {
+        "k": "sweet",
+        "t": "Desserts & Drinks",
+        "d": "A sweet, cooling finish to a fiery meal.",
+        "sv": "Serves 1"
+      }
+    ],
+    "dishes": [
+      {
+        "id": "dish-1",
+        "n": "Chicken Tikka",
+        "p": 750,
+        "c": "grill",
+        "img": "images/Chicken Tikka.jpg",
+        "sp": "Medium",
+        "s": 1,
+        "d": "Yogurt-marinated chicken, charred in the tandoor until smoky and juicy."
+      },
+      {
+        "id": "dish-2",
+        "n": "Seekh Kebab",
+        "p": 850,
+        "c": "grill",
+        "img": "images/seekh kebab.jpg",
+        "sp": "Hot",
+        "s": 1,
+        "d": "Hand-minced meat with fresh herbs, skewered and grilled over live coals."
+      },
+      {
+        "id": "dish-3",
+        "n": "Malai Boti",
+        "p": 900,
+        "c": "grill",
+        "img": "images/mallai boti.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Creamy, mildly spiced chicken boti that melts in your mouth."
+      },
+      {
+        "id": "dish-4",
+        "n": "Lamb Chops",
+        "p": 1650,
+        "c": "grill",
+        "img": "images/lamb chops.jpg",
+        "sp": "Medium",
+        "s": 1,
+        "d": "Ginger-garlic rubbed chops, slow-cooked in the tandoor for a smoky crust."
+      },
+      {
+        "id": "dish-5",
+        "n": "Tandoori Chicken",
+        "p": 1400,
+        "c": "grill",
+        "img": "images/tandoori chicken.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Classic chicken leg, marinated overnight and roasted in clay."
+      },
+      {
+        "id": "dish-6",
+        "n": "Fish Tikka",
+        "p": 1200,
+        "c": "grill",
+        "img": "images/fish takka1.jpg",
+        "sp": "Mild",
+        "s": 1,
+        "d": "Fresh fish in ajwain and lemon, grilled soft and flaky."
+      },
+      {
+        "id": "dish-7",
+        "n": "Reshmi Kebab",
+        "p": 880,
+        "c": "grill",
+        "img": "images/rishmi kebab.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Silky minced chicken kebab with cream, cashew and gentle spice."
+      },
+      {
+        "id": "dish-8",
+        "n": "Chicken Afghani",
+        "p": 950,
+        "c": "grill",
+        "img": "images/chicken afgani.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Mild, creamy and fragrant, finished with a smoky char."
+      },
+      {
+        "id": "dish-9",
+        "n": "Hariyali Tikka",
+        "p": 800,
+        "c": "grill",
+        "img": "images/Hariyali Tikka.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Tender chicken in a fresh mint, coriander and green chilli marinade."
+      },
+      {
+        "id": "dish-10",
+        "n": "Achari Chicken Tikka",
+        "p": 820,
+        "c": "grill",
+        "img": "images/Achari Chicken Tikka.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Tangy pickle-spiced chicken with a bold, zesty bite."
+      },
+      {
+        "id": "dish-11",
+        "n": "Bihari Kebab",
+        "p": 1100,
+        "c": "grill",
+        "img": "images/bihari kebab.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Thin slices of beef marinated in raw papaya and smoky spices."
+      },
+      {
+        "id": "dish-12",
+        "n": "Beef Seekh Kebab",
+        "p": 900,
+        "c": "grill",
+        "img": "images/Beef Seekh Kebab.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Juicy spiced beef mince grilled on skewers until lightly charred."
+      },
+      {
+        "id": "dish-13",
+        "n": "Mutton Boti",
+        "p": 1300,
+        "c": "grill",
+        "img": "images/Mutton Boti.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Tender mutton cubes with warm spices, grilled to perfection."
+      },
+      {
+        "id": "dish-14",
+        "n": "Paneer Tikka",
+        "p": 700,
+        "c": "grill",
+        "img": "images/Paneer Tikka.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Soft paneer in spiced yogurt, grilled with peppers and onions."
+      },
+      {
+        "id": "dish-15",
+        "n": "Tandoori Prawns",
+        "p": 1800,
+        "c": "grill",
+        "img": "images/Tandoori Prawns.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Juicy prawns in a garlic and chilli marinade, quickly fired in the tandoor."
+      },
+      {
+        "id": "dish-16",
+        "n": "Chapli Kebab",
+        "p": 600,
+        "c": "grill",
+        "img": "images/Chapli Kebab.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Peshawari-style spiced beef patty, crisp outside and juicy inside."
+      },
+      {
+        "id": "dish-17",
+        "n": "Gola Kebab",
+        "p": 750,
+        "c": "grill",
+        "img": "images/Gola Kebab.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Soft, melt-in-the-mouth minced kebab balls with warming spices."
+      },
+      {
+        "id": "dish-18",
+        "n": "Dahi Kebab",
+        "p": 650,
+        "c": "grill",
+        "img": "images/Dahi Kebab.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Creamy yogurt kebabs, lightly crisp outside and delicate inside."
+      },
+      {
+        "id": "dish-19",
+        "n": "Butter Naan",
+        "p": 120,
+        "c": "bread",
+        "img": "images/Butter Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Soft, fluffy tandoor-baked naan brushed with melted butter."
+      },
+      {
+        "id": "dish-20",
+        "n": "Garlic Naan",
+        "p": 180,
+        "c": "bread",
+        "img": "images/garlic naan.jpg",
+        "sp": "",
+        "s": 1,
+        "d": "Soft naan brushed with garlic butter and fresh coriander."
+      },
+      {
+        "id": "dish-21",
+        "n": "Plain Naan",
+        "p": 80,
+        "c": "bread",
+        "img": "images/Plain Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Classic leavened bread, puffed and blistered on the tandoor wall."
+      },
+      {
+        "id": "dish-22",
+        "n": "Tandoori Roti",
+        "p": 60,
+        "c": "bread",
+        "img": "images/Tandoori Roti.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Wholewheat roti baked crisp-edged and smoky in the clay oven."
+      },
+      {
+        "id": "dish-23",
+        "n": "Roghni Naan",
+        "p": 140,
+        "c": "bread",
+        "img": "images/Roghni Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Rich, soft naan topped with sesame seeds and a glossy finish."
+      },
+      {
+        "id": "dish-24",
+        "n": "Kalonji Naan",
+        "p": 150,
+        "c": "bread",
+        "img": "images/Kalonji Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Soft naan sprinkled with fragrant nigella seeds."
+      },
+      {
+        "id": "dish-25",
+        "n": "Cheese Naan",
+        "p": 250,
+        "c": "bread",
+        "img": "images/Cheese Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Stuffed with melted cheese and baked until golden and gooey."
+      },
+      {
+        "id": "dish-26",
+        "n": "Keema Naan",
+        "p": 280,
+        "c": "bread",
+        "img": "images/Keema Naan.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Naan stuffed with spiced minced meat, hot from the tandoor."
+      },
+      {
+        "id": "dish-27",
+        "n": "Peshawari Naan",
+        "p": 260,
+        "c": "bread",
+        "img": "images/Peshawari Naan.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Sweet, nutty naan filled with coconut, raisins and almonds."
+      },
+      {
+        "id": "dish-28",
+        "n": "Lachha Paratha",
+        "p": 130,
+        "c": "bread",
+        "img": "images/Lachha Paratha.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Flaky, many-layered paratha, crisp outside and soft inside."
+      },
+      {
+        "id": "dish-29",
+        "n": "Butter Chicken",
+        "p": 1250,
+        "c": "curry",
+        "img": "images/Butter Chicken.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Tender chicken in a silky tomato-butter gravy, mild and comforting."
+      },
+      {
+        "id": "dish-30",
+        "n": "Chicken Karahi",
+        "p": 1500,
+        "c": "curry",
+        "img": "images/Chicken Karahi.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Wok-cooked with tomatoes, ginger and green chilli, rich and punchy."
+      },
+      {
+        "id": "dish-31",
+        "n": "Mutton Karahi",
+        "p": 2200,
+        "c": "curry",
+        "img": "images/Mutton Karahi.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Slow-cooked mutton in a bold tomato and ginger masala."
+      },
+      {
+        "id": "dish-32",
+        "n": "Chicken Handi",
+        "p": 1350,
+        "c": "curry",
+        "img": "images/Chicken Handi.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Creamy, slow-simmered chicken cooked in a traditional handi."
+      },
+      {
+        "id": "dish-33",
+        "n": "Daal Makhni",
+        "p": 550,
+        "c": "curry",
+        "img": "images/Daal Makhni.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Black lentils simmered overnight with butter and cream."
+      },
+      {
+        "id": "dish-34",
+        "n": "Palak Paneer",
+        "p": 750,
+        "c": "curry",
+        "img": "images/Palak Paneer.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Soft paneer in a smooth, lightly spiced spinach gravy."
+      },
+      {
+        "id": "dish-35",
+        "n": "Chicken Korma",
+        "p": 1150,
+        "c": "curry",
+        "img": "images/Chicken Korma.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Chicken in a rich, aromatic yogurt and almond gravy."
+      },
+      {
+        "id": "dish-36",
+        "n": "Mutton Rogan Josh",
+        "p": 1900,
+        "c": "curry",
+        "img": "images/Mutton Rogan Josh.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Tender mutton in a deep red, aromatic spice gravy."
+      },
+      {
+        "id": "dish-37",
+        "n": "Nihari",
+        "p": 1400,
+        "c": "curry",
+        "img": "images/Nihari.jpg",
+        "sp": "Hot",
+        "s": 0,
+        "d": "Overnight slow-cooked beef stew, rich, silky and deeply spiced."
+      },
+      {
+        "id": "dish-38",
+        "n": "Haleem",
+        "p": 650,
+        "c": "curry",
+        "img": "images/Haleem.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Slow-cooked wheat, lentils and tender meat, topped with ginger and lemon."
+      },
+      {
+        "id": "dish-39",
+        "n": "Chana Masala",
+        "p": 500,
+        "c": "curry",
+        "img": "images/Chana Masala.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Hearty chickpeas simmered in a tangy, spiced tomato masala."
+      },
+      {
+        "id": "dish-40",
+        "n": "Chicken Biryani",
+        "p": 650,
+        "c": "rice",
+        "img": "images/Chicken Biryani.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Fragrant rice layered with spiced chicken, saffron and fried onions."
+      },
+      {
+        "id": "dish-41",
+        "n": "Mutton Biryani",
+        "p": 950,
+        "c": "rice",
+        "img": "images/Mutton Biryani.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Slow-cooked mutton layered with aromatic basmati rice."
+      },
+      {
+        "id": "dish-42",
+        "n": "Chicken Pulao",
+        "p": 600,
+        "c": "rice",
+        "img": "images/Chicken Pulao.jpg",
+        "sp": "Mild",
+        "s": 0,
+        "d": "Gently spiced rice cooked in rich chicken broth."
+      },
+      {
+        "id": "dish-43",
+        "n": "Raita",
+        "p": 100,
+        "c": "sides",
+        "img": "images/Raita.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Cool, whisked yogurt with cucumber, mint and roasted cumin."
+      },
+      {
+        "id": "dish-44",
+        "n": "Green Salad",
+        "p": 150,
+        "c": "sides",
+        "img": "images/Green Salad.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Crisp cucumber, onion and tomato with lemon, fresh and zesty."
+      },
+      {
+        "id": "dish-45",
+        "n": "Mint Chutney",
+        "p": 60,
+        "c": "sides",
+        "img": "images/Mint Chutney.jpg",
+        "sp": "Medium",
+        "s": 0,
+        "d": "Fresh mint and green chilli dip, perfect with every kebab."
+      },
+      {
+        "id": "dish-46",
+        "n": "Kheer",
+        "p": 300,
+        "c": "sweet",
+        "img": "images/Kheer.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Creamy rice pudding slow-cooked with milk, cardamom and nuts."
+      },
+      {
+        "id": "dish-47",
+        "n": "Gulab Jamun",
+        "p": 250,
+        "c": "sweet",
+        "img": "images/Gulab Jamun.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Soft milk dumplings soaked in warm, fragrant sugar syrup."
+      },
+      {
+        "id": "dish-48",
+        "n": "Kulfi",
+        "p": 280,
+        "c": "sweet",
+        "img": "images/Kulfi.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Traditional frozen milk dessert with cardamom and pistachio."
+      },
+      {
+        "id": "dish-49",
+        "n": "Sweet Lassi",
+        "p": 250,
+        "c": "sweet",
+        "img": "images/Sweet Lassi.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Chilled, creamy yogurt drink, sweet and refreshing."
+      },
+      {
+        "id": "dish-50",
+        "n": "Mint Margarita",
+        "p": 220,
+        "c": "sweet",
+        "img": "images/Mint Margarita.jpg",
+        "sp": "",
+        "s": 0,
+        "d": "Cooling mint, lemon and soda, perfect with grilled food."
+      }
+    ]
+  }
 }
